@@ -305,6 +305,23 @@ posterior = (likelihood_head * prior) / (
 )
 
 print("Posterior Probability:", posterior)
+
+# Disease Diagnosis using Bayes Theorem
+
+prior_disease = 0.01
+prior_no_disease = 0.99
+
+p_positive_given_disease = 0.99
+p_positive_given_no_disease = 0.05
+
+# Evidence
+evidence = (p_positive_given_disease * prior_disease) + \
+           (p_positive_given_no_disease * prior_no_disease)
+
+# Posterior
+posterior = (p_positive_given_disease * prior_disease) / evidence
+
+print("Probability of disease after positive test =", posterior)
 🔹 Theory
 
 Bayes Theorem:
