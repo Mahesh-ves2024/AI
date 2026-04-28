@@ -1,0 +1,213 @@
+exp9:
+!pip install nltk
+import nltk
+from nltk.corpus import stopwords
+nltk.download('punkt')
+nltk.download('punkt_tab')   # required in newer versions
+nltk.download('stopwords')
+from nltk.tokenize import word_tokenize
+
+text = "This is a simple NLP example."
+
+tokens = word_tokenize(text)
+
+print(tokens)
+stop_words = set(stopwords.words('english'))
+filtered = [word for word in tokens if word.lower() not in stop_words]
+
+print("Filtered:", filtered)
+a) Tokenization (Splitting Sentences into Words)
+🔹 Theory
+
+Tokenization is the process of breaking a sentence or text into smaller units called tokens.
+Tokens can be words, characters, or sentences, but most commonly they are words.
+
+Example:
+Sentence → “AI is powerful”
+Tokens → [“AI”, “is”, “powerful”]
+
+🔹 Types of Tokenization
+Word Tokenization → Splitting into words
+Sentence Tokenization → Splitting into sentences
+Character Tokenization → Splitting into characters
+🔹 Steps
+Take input sentence
+Remove unwanted punctuation (optional)
+Split sentence using spaces
+Store each word as a token
+🔹 Advantages
+Simplifies text processing
+First step in NLP tasks
+Easy to implement
+🔹 Limitations
+Doesn’t understand meaning
+Issues with punctuation (e.g., “don’t”)
+Language-dependent
+🔹 Applications
+Chatbots
+Search engines
+Text analysis
+Machine translation
+🔹 Result (Write in exam)
+
+“The sentence is successfully split into individual words called tokens.”
+
+🔹 Viva Points
+Basic NLP step
+Output = list of words
+Used before further processing
+✅ b) Stopword Removal (Filtering Common Words)
+🔹 Theory
+
+Stopword removal is the process of removing commonly used words that do not add much meaning to a sentence.
+
+Examples of stopwords:
+is, the, a, an, in, on, at
+
+Example:
+Sentence → “AI is the future”
+After removal → [“AI”, “future”]
+
+🔹 Steps
+Tokenize the sentence
+Create a list of stopwords
+Compare each word with stopword list
+Remove matching words
+Keep meaningful words
+🔹 Advantages
+Reduces data size
+Improves efficiency
+Focuses on important words
+🔹 Limitations
+May remove useful words in some contexts
+Language-dependent
+Needs predefined list
+🔹 Applications
+Search engines
+Text classification
+Sentiment analysis
+Information retrieval
+🔹 Result (Write in exam)
+
+“Common words are removed, leaving only meaningful keywords.”
+
+
+
+exp10:
+# Simple Ambiguity Demonstration
+
+sentence = "He went to the bank"
+
+# Ambiguous word
+word = "bank"
+
+# Possible meanings of the word
+meanings = {
+    "bank": ["Financial institution", "Side of a river"]
+}
+
+print("Sentence:", sentence)
+print("Ambiguous word:", word)
+
+print("\nPossible meanings of the word 'bank':")
+for meaning in meanings[word]:
+    print("-", meaning)
+    Theory
+
+Ambiguity in natural language occurs when a sentence has more than one meaning or interpretation.
+This happens because words or sentence structures can be understood in different ways.
+
+Example:
+“I saw a man with a telescope”
+
+Meaning 1: I used a telescope
+Meaning 2: The man had a telescope
+🔹 Types of Ambiguity (Concise)
+1. Lexical Ambiguity
+
+A word has multiple meanings
+Example: “bank” (river bank / financial bank)
+
+2. Syntactic Ambiguity
+
+Sentence structure causes multiple meanings
+Example: “Visiting relatives can be boring”
+
+3. Semantic Ambiguity
+
+Unclear meaning of sentence
+Example: “He is looking for a match”
+
+4. Pragmatic Ambiguity
+
+Depends on context
+Example: “Can you pass the salt?” (request, not ability)
+
+🔹 Steps (Experiment)
+Take ambiguous sentence
+Identify multiple meanings
+Explain each interpretation
+Show why ambiguity occurs
+🔹 Advantages
+Helps understand language complexity
+Important for NLP development
+Improves AI understanding
+🔹 Limitations
+Difficult for machines to resolve
+Needs context or background knowledge
+Can cause misunderstanding
+🔹 Applications
+Chatbots
+Machine translation
+Speech recognition
+AI language models
+🔹 Result (Write in exam)
+
+“The experiment successfully demonstrates that a single sentence can have multiple interpretations due to ambiguity.”
+
+exp11:
+✅ Experiment: Reward System for Tic-Tac-Toe using Reinforcement Learning
+🔹 Idea
+
+The agent (player) learns by receiving rewards or penalties after each game and improves its moves over time.
+
+🔹 Reward Scheme
+Win → +1 reward
+Lose → -1 reward
+Draw → 0 reward
+Invalid move → penalty (-ve value)
+🔹 Algorithm (Concise)
+Initialize
+Initialize board (empty 3×3)
+Initialize Q-values (state-action values) to 0
+Start Game Loop
+Set current state = initial board
+Choose Action
+Select a move using policy (e.g., random or best Q-value)
+Apply Action
+Place symbol (X or O)
+Move to next state
+Check Result
+If win/lose/draw → assign reward
+Else reward = 0 and continue
+Update Q-Value
+Update using:
+Q(s,a) = Q(s,a) + α [reward + γ max Q(s’,a’) − Q(s,a)]
+Repeat
+Continue until game ends
+Train Multiple Games
+Repeat above steps for many episodes
+Policy Improvement
+Gradually choose best moves based on learned Q-values
+🔹 Output
+
+Agent learns optimal moves and improves performance over time.
+
+🔹 Viva Points (Quick)
+Learning by trial and error
+Uses reward & penalty
+Q-learning formula used
+No prior knowledge needed
+🔹 Result (Write in exam)
+
+“The agent learns to play Tic-Tac-Toe optimally using rewards and penalties through reinforcement learning.”
