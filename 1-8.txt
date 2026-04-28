@@ -348,3 +348,115 @@ Useful in real-world problems
 🔹 Limitations
 Complex to implement fully
 Assumes Markov property
+
+exp 5/6:
+Example 1  Backward Chaining
+
+Rules and Facts 
+
+male(john).
+male(paul).
+male(mike).
+male(david).
+
+female(mary).
+female(lisa).
+female(susan).
+female(anna).
+
+parent(john, paul).
+parent(mary, paul).
+
+parent(john, lisa).
+parent(mary, lisa).
+
+parent(paul, mike).
+parent(susan, mike).
+
+parent(paul, anna).
+parent(susan, anna).
+
+parent(lisa, david).
+
+father(X,Y) :- parent(X,Y), male(X).
+mother(X,Y) :- parent(X,Y), female(X).
+sibling(X,Y) :-
+    parent(Z,X),
+    parent(Z,Y),
+    X \= Y.
+grandparent(X,Y) :-
+    parent(X,Z),
+    parent(Z,Y).
+grandfather(X,Y) :-
+    grandparent(X,Y),
+    male(X).
+aunt(X,Y) :-
+    sibling(X,Z),
+    parent(Z,Y),
+    female(X).
+uncle(X,Y) :-
+    sibling(X,Z),
+    parent(Z,Y),
+    male(X).
+
+
+Query to execute:
+
+father(X, mike).
+parent(john, X).
+grandparent(X, anna).
+sibling(mike, X).
+uncle(X, anna).
+
+
+Example 1  Forward Chaining
+
+% Declare dynamic predicates so new facts can be added
+:- dynamic(father/2).
+:- dynamic(grandfather/2).
+:- dynamic(mother/2).
+parent(john, paul).
+parent(paul, mike).
+parent(mary, paul).
+male(john).
+male(paul).
+female(mary).
+
+% Derive fathers
+derive_father :-
+    parent(X,Y),
+    male(X),
+    \+ father(X,Y),          % only derive if not already known
+    assertz(father(X,Y)),    % add new fact
+    write('Derived father('), write(X), write(','), write(Y), write(')'), nl,
+    fail.
+derive_father.
+
+% Derive mothers
+derive_mother :-
+    parent(X,Y),
+    female(X),
+    \+ mother(X,Y),
+    assertz(mother(X,Y)),
+    write('Derived mother('), write(X), write(','), write(Y), write(')'), nl,
+    fail.
+derive_mother.
+
+% Derive grandfathers
+derive_grandfather :-
+    parent(X,Z),
+    parent(Z,Y),
+    male(X),
+    \+ grandfather(X,Y),
+    assertz(grandfather(X,Y)),
+    write('Derived grandfather('), write(X), write(','), write(Y), write(')'), nl,
+    fail.
+derive_grandfather.
+
+
+Query
+derive_father.
+father(X,Y).
+derive_mother.
+mother(X,Y).
+
