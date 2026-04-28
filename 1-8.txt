@@ -127,9 +127,71 @@ Puzzle solving
 AI search problems
 
 
+8puzzle:
+# 8 Puzzle using DFS with Backtracking
+
+goal = [[1,2,3],
+        [4,5,6],
+        [7,8,0]]
+
+start = [[1,2,3],
+         [4,0,6],
+         [7,5,8]]
+
+visited = []
+
+def print_board(board):
+    for row in board:
+        print(row)
+    print()
+
+def find_blank(board):
+    for i in range(3):
+        for j in range(3):
+            if board[i][j] == 0:
+                return i, j
+
+def is_goal(board):
+    return board == goal
+
+def copy_board(board):
+    return [row[:] for row in board]
+
+def dfs(board):
+    if is_goal(board):
+        print("Goal State Found:")
+        print_board(board)
+        return True
+
+    visited.append(str(board))
+
+    x, y = find_blank(board)
+
+    moves = [(-1,0),(1,0),(0,-1),(0,1)]   # up down left right
+
+    for dx, dy in moves:
+        nx = x + dx
+        ny = y + dy
+
+        if 0 <= nx < 3 and 0 <= ny < 3:
+            new_board = copy_board(board)
+
+            # Swap blank with next tile
+            new_board[x][y], new_board[nx][ny] = new_board[nx][ny], new_board[x][y]
+
+            if str(new_board) not in visited:
+                print_board(new_board)
+
+                if dfs(new_board):
+                    return True
+
+    return False
+
+dfs(start)
+
 
 exp3:
-8puzzle
+8puzzle a*
 def print_state(state):
     for i in range(0, 9, 3):
         print(state[i:i+3])
