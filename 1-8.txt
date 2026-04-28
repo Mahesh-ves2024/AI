@@ -1,0 +1,288 @@
+Exp2:
+N = 4
+
+def print_board(board):
+    for i in range(N):
+        row = ["Q" if board[i] == j else "." for j in range(N)]
+        print(" ".join(row))
+    print()
+
+def is_safe(board, row, col):
+    for i in range(row):
+        # same column
+        if board[i] == col:
+            return False
+        # diagonal
+        if abs(board[i] - col) == abs(i - row):
+            return False
+    return True
+
+def dfs(board, row):
+    if row == N:
+        print("Solution Found:")
+        print_board(board)
+        return True
+    
+    for col in range(N):
+        if is_safe(board, row, col):
+            board[row] = col
+            if dfs(board, row + 1):
+                return True
+            board[row] = -1  # backtrack
+    
+    return False
+
+board = [-1] * N
+dfs(board, 0)
+🔹 Theory
+
+DFS (Depth First Search) explores one branch fully before backtracking.
+In 4-Queen, we place queens row by row and backtrack if conflict occurs.
+
+🔹 Advantages
+Simple to implement
+Uses less memory
+Good for deep solutions
+🔹 Limitations
+Not optimal
+Can get stuck in deep paths
+Time complexity is high (O(N!))
+
+
+8queen
+N = 8
+
+def print_board(board):
+    for i in range(N):
+        for j in range(N):
+            if board[i] == j:
+                print("Q", end=" ")
+            else:
+                print(".", end=" ")
+        print()
+    print()
+
+def is_safe(board, row, col):
+    for i in range(row):
+        # same column
+        if board[i] == col:
+            return False
+        
+        # diagonal check
+        if abs(board[i] - col) == abs(i - row):
+            return False
+    return True
+
+def dfs(board, row):
+    if row == N:
+        print("Solution Found:")
+        print_board(board)
+        return True   # print only one solution
+
+    for col in range(N):
+        if is_safe(board, row, col):
+            board[row] = col
+            if dfs(board, row + 1):
+                return True
+            board[row] = -1  # backtracking
+
+    return False
+
+board = [-1] * N
+dfs(board, 0)
+🔹 Theory
+
+The 8-Queen problem places 8 queens on an 8×8 chessboard such that no two queens attack each other.
+
+DFS (Depth First Search) is used with backtracking:
+
+Place queen row by row
+Check if safe
+If conflict → backtrack
+🔹 Steps (Write in exam)
+Start from row 0
+Try placing queen in each column
+Check safety (column + diagonal)
+If safe → go to next row
+If not → try next column
+If all fail → backtrack
+🔹 Time Complexity
+Worst case: O(N!)
+Very high due to permutations
+🔹 Advantages
+Simple and systematic
+Guarantees solution
+Uses recursion (easy to code)
+🔹 Limitations
+Very slow for large N
+High time complexity
+Not optimal for large problems
+🔹 Result (What to write)
+
+“The program successfully finds a valid arrangement of 8 queens such that no two queens attack each other.”
+
+🔹 Applications
+Constraint Satisfaction Problems (CSP)
+Puzzle solving
+AI search problems
+
+
+
+exp3:
+8puzzle
+def print_state(state):
+    for i in range(0, 9, 3):
+        print(state[i:i+3])
+    print()
+
+def heuristic(state, goal):
+    count = 0
+    for i in range(9):
+        if state[i] != 0 and state[i] != goal[i]:
+            count += 1
+    return count
+
+def get_neighbors(state):
+    neighbors = []
+    i = state.index(0)
+    moves = [-1, 1, -3, 3]
+
+    for move in moves:
+        new_i = i + move
+        if 0 <= new_i < 9:
+            new_state = state[:]
+            new_state[i], new_state[new_i] = new_state[new_i], new_state[i]
+            neighbors.append(new_state)
+    return neighbors
+
+def astar(start, goal):
+    open_list = [(start, 0)]
+    visited = []
+
+    while open_list:
+        open_list.sort(key=lambda x: x[1] + heuristic(x[0], goal))
+        state, cost = open_list.pop(0)
+
+        print("Current State:")
+        print_state(state)
+
+        if state == goal:
+            print("Goal Reached!")
+            return
+
+        visited.append(state)
+
+        for neighbor in get_neighbors(state):
+            if neighbor not in visited:
+                open_list.append((neighbor, cost + 1))
+
+start = [1,2,3,4,0,5,6,7,8]
+goal = [1,2,3,4,5,6,7,8,0]
+
+astar(start, goal)
+🔹 Theory
+
+A* uses f(n) = g(n) + h(n)
+
+g(n): cost so far
+h(n): heuristic (misplaced tiles)
+🔹 Advantages
+Optimal solution
+Faster than uninformed search
+Uses heuristic knowledge
+🔹 Limitations
+Uses more memory
+Performance depends on heuristic
+Slower if heuristic is poor
+
+
+
+exp4:
+def objective(x):
+    return -(x**2) + 4*x
+
+def hill_climb(start):
+    current = start
+
+    while True:
+        neighbor = current + 1
+        if objective(neighbor) > objective(current):
+            current = neighbor
+        else:
+            break
+
+    return current
+
+start = 0
+result = hill_climb(start)
+
+print("Optimal value at x =", result)
+print("Max value =", objective(result))
+🔹 Theory
+
+Hill Climbing improves solution step by step by choosing better neighbor.
+
+🔹 Advantages
+Very fast
+Easy to implement
+Uses less memory
+🔹 Limitations
+Gets stuck in local maxima
+No guarantee of global optimum
+Not complete
+
+
+exp7:
+# Coin Toss Bayesian Updating
+prior = 0.5
+likelihood_head = 0.6
+likelihood_tail = 0.4
+
+posterior = (likelihood_head * prior) / (
+    likelihood_head * prior + likelihood_tail * (1 - prior)
+)
+
+print("Posterior Probability:", posterior)
+🔹 Theory
+
+Bayes Theorem:
+P(A|B) = (P(B|A) * P(A)) / P(B)
+
+🔹 Advantages
+Handles uncertainty
+Updates knowledge dynamically
+🔹 Limitations
+Requires prior probability
+Can be complex
+
+
+exp8:
+states = ["Rainy", "Sunny"]
+observations = ["Walk", "Shop", "Clean"]
+
+start_prob = {"Rainy": 0.6, "Sunny": 0.4}
+
+transition_prob = {
+    "Rainy": {"Rainy": 0.7, "Sunny": 0.3},
+    "Sunny": {"Rainy": 0.4, "Sunny": 0.6}
+}
+
+emission_prob = {
+    "Rainy": {"Walk": 0.1, "Shop": 0.4, "Clean": 0.5},
+    "Sunny": {"Walk": 0.6, "Shop": 0.3, "Clean": 0.1}
+}
+
+print("States:", states)
+print("Start Probability:", start_prob)
+print("Transition Probability:", transition_prob)
+print("Emission Probability:", emission_prob)
+🔹 Theory
+
+HMM models system with hidden states and observable outputs.
+
+🔹 Advantages
+Works with sequential data
+Useful in real-world problems
+🔹 Limitations
+Complex to implement fully
+Assumes Markov property
